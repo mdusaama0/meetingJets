@@ -1,0 +1,496 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		94ADC2C049754F8F82EDFA37 /* MeetingJetsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AC54F95270A48C28C7D70BC /* MeetingJetsApp.swift */; };
+		E1B78774E37C405CA3213AD6 /* Meeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD2CBAC86D74CC5837B1385 /* Meeting.swift */; };
+		A70C380258784CA0A3C1E8F6 /* SchedulerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7315D87C01D49D098CE3F17 /* SchedulerService.swift */; };
+		3D1A815A3F5F42289FC974BC /* WindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1374BF7D4BC64D46903658A2 /* WindowManager.swift */; };
+		4123525E6CFA40DF9D94C8E4 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54BA6BEFFAEB437DA5E6DD75 /* MenuBarPopoverView.swift */; };
+		72A5001B44494A6490F13E83 /* RunwayDockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3386D461C99C476B98347721 /* RunwayDockView.swift */; };
+		27EA40568EB54A8196B53F8B /* FlyingJetOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA946B8B49054FB2BF077230 /* FlyingJetOverlayView.swift */; };
+		144FE8E7E2614810AB1D6018 /* BannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57B86D1F07443BE8501A409 /* BannerView.swift */; };
+		8BBA3F8EA21F4CECB5C25E77 /* RadarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9045AA6CFC3E417DBE606168 /* RadarView.swift */; };
+		EFCCBF4CA03C4780992896FB /* StatusBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACDDC8847616489281F124F1 /* StatusBoardView.swift */; };
+		000D7C60794A4D71A7EAD0D5 /* JetShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A511BC80DD1476D941E69A2 /* JetShape.swift */; };
+		6385B5B82FB84C768F934D3B /* JetTooltipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505FE6D4625A411985319999 /* JetTooltipView.swift */; };
+		03B4494E9902408E84E36FF1 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4925EF6FBEB4DF6BB601272 /* AppTheme.swift */; };
+		D036B591296A43E2942D6403 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A488950C62345C198AF8875 /* ThemeManager.swift */; };
+		2068315F0CFF41659862CC48 /* ArcadeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42F19554CB6B4F2F988AD68E /* ArcadeTheme.swift */; };
+		AA11BB22CC33DD44EE55FF66 /* StickerTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB22CC33DD44EE55FF6611AA /* StickerTheme.swift */; };
+		6CAE3EAE96E44DF3A85EB82D /* ThemePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3887F41085E64128867A9BD6 /* ThemePickerView.swift */; };
+		11AA22BB33CC44DD55EE66FF /* StickerPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22BB33CC44DD55EE66FF11AA /* StickerPopoverView.swift */; };
+		62A59670F5F54709B84375C6 /* BackgroundEffectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A201489FAD4E3F8645EF1A /* BackgroundEffectView.swift */; };
+		5918A07D924340A194CA9FBD /* ParticleTrailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0BD44CC8EA44643A00A21BB /* ParticleTrailView.swift */; };
+		EEB20C3DAE374E84A79FF54B /* LaunchEffectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66E7ABF953C4E2A93C3FBEE /* LaunchEffectView.swift */; };
+		CC33DD44EE55FF6611AABB22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD44EE55FF6611AABB22CC33 /* Assets.xcassets */; };
+		FF1122334455667788990011 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1122334455667788990011 /* AppSettings.swift */; };
+		FF2233445566778899001122 /* SettingsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2233445566778899001122 /* SettingsTabView.swift */; };
+		C0021111111111111111AABB /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0011111111111111111AABB /* Config.swift */; };
+		C0041111111111111111CCDD /* AuthState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0031111111111111111CCDD /* AuthState.swift */; };
+		C0061111111111111111EEFF /* CalendarEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0051111111111111111EEFF /* CalendarEvent.swift */; };
+		C0081111111111111111AABB /* GoogleCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0071111111111111111AABB /* GoogleCalendar.swift */; };
+		C0101111111111111111CCDD /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0091111111111111111CCDD /* KeychainHelper.swift */; };
+		C0121111111111111111EEFF /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0111111111111111111EEFF /* APIClient.swift */; };
+		C0141111111111111111AABB /* GoogleAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0131111111111111111AABB /* GoogleAuthService.swift */; };
+		C0161111111111111111CCDD /* GoogleCalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0151111111111111111CCDD /* GoogleCalendarService.swift */; };
+		C0181111111111111111EEFF /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0171111111111111111EEFF /* SignInView.swift */; };
+		C0201111111111111111AABB /* CalendarPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0191111111111111111AABB /* CalendarPickerView.swift */; };
+		C0311111111111111111AABB /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0301111111111111111AABB /* LaunchAtLoginManager.swift */; };
+		C0351111111111111111AABB /* FlightGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0341111111111111111AABB /* FlightGroup.swift */; };
+		C0331111111111111111CCDD /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0321111111111111111CCDD /* AboutView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AFB9F48B0B5D45358C781D45 /* MeetingJets.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeetingJets.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2AC54F95270A48C28C7D70BC /* MeetingJetsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingJetsApp.swift; sourceTree = "<group>"; };
+		3CD2CBAC86D74CC5837B1385 /* Meeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meeting.swift; sourceTree = "<group>"; };
+		A7315D87C01D49D098CE3F17 /* SchedulerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulerService.swift; sourceTree = "<group>"; };
+		1374BF7D4BC64D46903658A2 /* WindowManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowManager.swift; sourceTree = "<group>"; };
+		54BA6BEFFAEB437DA5E6DD75 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
+		3386D461C99C476B98347721 /* RunwayDockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunwayDockView.swift; sourceTree = "<group>"; };
+		EA946B8B49054FB2BF077230 /* FlyingJetOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingJetOverlayView.swift; sourceTree = "<group>"; };
+		F57B86D1F07443BE8501A409 /* BannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerView.swift; sourceTree = "<group>"; };
+		9045AA6CFC3E417DBE606168 /* RadarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadarView.swift; sourceTree = "<group>"; };
+		ACDDC8847616489281F124F1 /* StatusBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBoardView.swift; sourceTree = "<group>"; };
+		3A511BC80DD1476D941E69A2 /* JetShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetShape.swift; sourceTree = "<group>"; };
+		505FE6D4625A411985319999 /* JetTooltipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetTooltipView.swift; sourceTree = "<group>"; };
+		E4925EF6FBEB4DF6BB601272 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		1A488950C62345C198AF8875 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		42F19554CB6B4F2F988AD68E /* ArcadeTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeTheme.swift; sourceTree = "<group>"; };
+		BB22CC33DD44EE55FF6611AA /* StickerTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerTheme.swift; sourceTree = "<group>"; };
+		22BB33CC44DD55EE66FF11AA /* StickerPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StickerPopoverView.swift; sourceTree = "<group>"; };
+		3887F41085E64128867A9BD6 /* ThemePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePickerView.swift; sourceTree = "<group>"; };
+		03A201489FAD4E3F8645EF1A /* BackgroundEffectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundEffectView.swift; sourceTree = "<group>"; };
+		D0BD44CC8EA44643A00A21BB /* ParticleTrailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticleTrailView.swift; sourceTree = "<group>"; };
+		F66E7ABF953C4E2A93C3FBEE /* LaunchEffectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchEffectView.swift; sourceTree = "<group>"; };
+		DD44EE55FF6611AABB22CC33 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EE1122334455667788990011 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		EE2233445566778899001122 /* SettingsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabView.swift; sourceTree = "<group>"; };
+		C0011111111111111111AABB /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		C0031111111111111111CCDD /* AuthState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthState.swift; sourceTree = "<group>"; };
+		C0051111111111111111EEFF /* CalendarEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEvent.swift; sourceTree = "<group>"; };
+		C0071111111111111111AABB /* GoogleCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleCalendar.swift; sourceTree = "<group>"; };
+		C0091111111111111111CCDD /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		C0111111111111111111EEFF /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		C0131111111111111111AABB /* GoogleAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAuthService.swift; sourceTree = "<group>"; };
+		C0151111111111111111CCDD /* GoogleCalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleCalendarService.swift; sourceTree = "<group>"; };
+		C0171111111111111111EEFF /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		C0191111111111111111AABB /* CalendarPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPickerView.swift; sourceTree = "<group>"; };
+		C0301111111111111111AABB /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		C0341111111111111111AABB /* FlightGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightGroup.swift; sourceTree = "<group>"; };
+		C0321111111111111111CCDD /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		33AD771168A9412689BB06E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B1B2D456501D4533A0CCF87D /* MeetingJets */ = {
+			isa = PBXGroup;
+			children = (
+				2AC54F95270A48C28C7D70BC /* MeetingJetsApp.swift */,
+				C0011111111111111111AABB /* Config.swift */,
+				DD44EE55FF6611AABB22CC33 /* Assets.xcassets */,
+				96281A5A096341BDAAA3F35E /* Models */,
+				75F2BA8BBFBB4F91A51DD98F /* Services */,
+				8B3F73416ECF4B9E8DE06F58 /* Themes */,
+				F2B38A2D55DA4019956823F4 /* Views */,
+				24B431A21EAF43A29499304D /* Shapes */,
+				48F6A0DA84A54CDDA79661B7 /* Products */,
+			);
+			path = MeetingJets;
+			sourceTree = "<group>";
+		};
+		48F6A0DA84A54CDDA79661B7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AFB9F48B0B5D45358C781D45 /* MeetingJets.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		96281A5A096341BDAAA3F35E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3CD2CBAC86D74CC5837B1385 /* Meeting.swift */,
+				E4925EF6FBEB4DF6BB601272 /* AppTheme.swift */,
+				C0031111111111111111CCDD /* AuthState.swift */,
+				C0051111111111111111EEFF /* CalendarEvent.swift */,
+				C0071111111111111111AABB /* GoogleCalendar.swift */,
+				C0341111111111111111AABB /* FlightGroup.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		75F2BA8BBFBB4F91A51DD98F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A7315D87C01D49D098CE3F17 /* SchedulerService.swift */,
+				1374BF7D4BC64D46903658A2 /* WindowManager.swift */,
+				1A488950C62345C198AF8875 /* ThemeManager.swift */,
+				EE1122334455667788990011 /* AppSettings.swift */,
+				C0091111111111111111CCDD /* KeychainHelper.swift */,
+				C0111111111111111111EEFF /* APIClient.swift */,
+				C0131111111111111111AABB /* GoogleAuthService.swift */,
+				C0151111111111111111CCDD /* GoogleCalendarService.swift */,
+				C0301111111111111111AABB /* LaunchAtLoginManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8B3F73416ECF4B9E8DE06F58 /* Themes */ = {
+			isa = PBXGroup;
+			children = (
+				42F19554CB6B4F2F988AD68E /* ArcadeTheme.swift */,
+				BB22CC33DD44EE55FF6611AA /* StickerTheme.swift */,
+			);
+			path = Themes;
+			sourceTree = "<group>";
+		};
+		F2B38A2D55DA4019956823F4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				54BA6BEFFAEB437DA5E6DD75 /* MenuBarPopoverView.swift */,
+				22BB33CC44DD55EE66FF11AA /* StickerPopoverView.swift */,
+				EE2233445566778899001122 /* SettingsTabView.swift */,
+				C0171111111111111111EEFF /* SignInView.swift */,
+				C0191111111111111111AABB /* CalendarPickerView.swift */,
+				C0321111111111111111CCDD /* AboutView.swift */,
+				3386D461C99C476B98347721 /* RunwayDockView.swift */,
+				EA946B8B49054FB2BF077230 /* FlyingJetOverlayView.swift */,
+				F57B86D1F07443BE8501A409 /* BannerView.swift */,
+				9045AA6CFC3E417DBE606168 /* RadarView.swift */,
+				ACDDC8847616489281F124F1 /* StatusBoardView.swift */,
+				505FE6D4625A411985319999 /* JetTooltipView.swift */,
+				3887F41085E64128867A9BD6 /* ThemePickerView.swift */,
+				99F4786D2A04456ABE95A7D7 /* Effects */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		99F4786D2A04456ABE95A7D7 /* Effects */ = {
+			isa = PBXGroup;
+			children = (
+				03A201489FAD4E3F8645EF1A /* BackgroundEffectView.swift */,
+				D0BD44CC8EA44643A00A21BB /* ParticleTrailView.swift */,
+				F66E7ABF953C4E2A93C3FBEE /* LaunchEffectView.swift */,
+			);
+			path = Effects;
+			sourceTree = "<group>";
+		};
+		24B431A21EAF43A29499304D /* Shapes */ = {
+			isa = PBXGroup;
+			children = (
+				3A511BC80DD1476D941E69A2 /* JetShape.swift */,
+			);
+			path = Shapes;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B232F454125044FAA2589604 /* MeetingJets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 15B1C862618B4784BCEA3461 /* Build configuration list for PBXNativeTarget "MeetingJets" */;
+			buildPhases = (
+				15656F23FF32442BA69CC588 /* Sources */,
+				33AD771168A9412689BB06E7 /* Frameworks */,
+				2513A481497F4F1F96068484 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MeetingJets;
+			productName = MeetingJets;
+			productReference = AFB9F48B0B5D45358C781D45 /* MeetingJets.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		34D3D26FE2874F91BF1AD333 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					B232F454125044FAA2589604 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 43A521A2D5EE4FE7B74B8DA3 /* Build configuration list for PBXProject "MeetingJets" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B1B2D456501D4533A0CCF87D;
+			productRefGroup = 48F6A0DA84A54CDDA79661B7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B232F454125044FAA2589604 /* MeetingJets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2513A481497F4F1F96068484 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC33DD44EE55FF6611AABB22 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		15656F23FF32442BA69CC588 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94ADC2C049754F8F82EDFA37 /* MeetingJetsApp.swift in Sources */,
+				E1B78774E37C405CA3213AD6 /* Meeting.swift in Sources */,
+				A70C380258784CA0A3C1E8F6 /* SchedulerService.swift in Sources */,
+				3D1A815A3F5F42289FC974BC /* WindowManager.swift in Sources */,
+				4123525E6CFA40DF9D94C8E4 /* MenuBarPopoverView.swift in Sources */,
+				72A5001B44494A6490F13E83 /* RunwayDockView.swift in Sources */,
+				27EA40568EB54A8196B53F8B /* FlyingJetOverlayView.swift in Sources */,
+				144FE8E7E2614810AB1D6018 /* BannerView.swift in Sources */,
+				8BBA3F8EA21F4CECB5C25E77 /* RadarView.swift in Sources */,
+				EFCCBF4CA03C4780992896FB /* StatusBoardView.swift in Sources */,
+				6385B5B82FB84C768F934D3B /* JetTooltipView.swift in Sources */,
+				000D7C60794A4D71A7EAD0D5 /* JetShape.swift in Sources */,
+				03B4494E9902408E84E36FF1 /* AppTheme.swift in Sources */,
+				D036B591296A43E2942D6403 /* ThemeManager.swift in Sources */,
+				2068315F0CFF41659862CC48 /* ArcadeTheme.swift in Sources */,
+				AA11BB22CC33DD44EE55FF66 /* StickerTheme.swift in Sources */,
+				6CAE3EAE96E44DF3A85EB82D /* ThemePickerView.swift in Sources */,
+				11AA22BB33CC44DD55EE66FF /* StickerPopoverView.swift in Sources */,
+				FF1122334455667788990011 /* AppSettings.swift in Sources */,
+				FF2233445566778899001122 /* SettingsTabView.swift in Sources */,
+				62A59670F5F54709B84375C6 /* BackgroundEffectView.swift in Sources */,
+				5918A07D924340A194CA9FBD /* ParticleTrailView.swift in Sources */,
+				EEB20C3DAE374E84A79FF54B /* LaunchEffectView.swift in Sources */,
+				C0021111111111111111AABB /* Config.swift in Sources */,
+				C0041111111111111111CCDD /* AuthState.swift in Sources */,
+				C0061111111111111111EEFF /* CalendarEvent.swift in Sources */,
+				C0081111111111111111AABB /* GoogleCalendar.swift in Sources */,
+				C0101111111111111111CCDD /* KeychainHelper.swift in Sources */,
+				C0121111111111111111EEFF /* APIClient.swift in Sources */,
+				C0141111111111111111AABB /* GoogleAuthService.swift in Sources */,
+				C0161111111111111111CCDD /* GoogleCalendarService.swift in Sources */,
+				C0181111111111111111EEFF /* SignInView.swift in Sources */,
+				C0201111111111111111AABB /* CalendarPickerView.swift in Sources */,
+				C0311111111111111111AABB /* LaunchAtLoginManager.swift in Sources */,
+				C0351111111111111111AABB /* FlightGroup.swift in Sources */,
+				C0331111111111111111CCDD /* AboutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0B94C7E4A846426EA1CCF558 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_CYCLE = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A5382B58C0A2417BB30D1923 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_CYCLE = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		91D3DBA9C25344B5A4090F27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MeetingJets/MeetingJets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.meetingjets.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+			};
+			name = Debug;
+		};
+		8F84F74740DC4F599F9EE2EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MeetingJets/MeetingJets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.meetingjets.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		43A521A2D5EE4FE7B74B8DA3 /* Build configuration list for PBXProject "MeetingJets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B94C7E4A846426EA1CCF558 /* Debug */,
+				A5382B58C0A2417BB30D1923 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		15B1C862618B4784BCEA3461 /* Build configuration list for PBXNativeTarget "MeetingJets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91D3DBA9C25344B5A4090F27 /* Debug */,
+				8F84F74740DC4F599F9EE2EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 34D3D26FE2874F91BF1AD333 /* Project object */;
+}

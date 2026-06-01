@@ -1,0 +1,6 @@
+MeetingJets/Config.swift
+*.xcuserstate
+.DS_Store
+DerivedData/
+*.xcworkspace/xcuserdata/
+client_secret_*.json
