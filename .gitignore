@@ -1,6 +1,11 @@
-MeetingJets/Config.swift
-*.xcuserstate
-.DS_Store
-DerivedData/
-*.xcworkspace/xcuserdata/
+# Secrets
+.env
 client_secret_*.json
+
+# Xcode
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
