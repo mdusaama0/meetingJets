@@ -1,0 +1,273 @@
+name: Build & Release MeetingJets
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write  # required to create releases and upload assets
+
+jobs:
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Job 1: macOS DMG
+  # ────────────────────────────────────────────────────────────────────────────
+  build-macos:
+    name: Build macOS DMG
+    runs-on: macos-14  # Apple Silicon runner
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode (latest stable)
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      # Config.swift reads .env from the app bundle at runtime.
+      # We write the real credentials here so Xcode bundles them.
+      - name: Write .env into bundle resources
+        run: |
+          cat > MeetingJets/MeetingJets/.env << 'ENVEOF'
+          GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET=${{ secrets.GOOGLE_CLIENT_SECRET }}
+          ENVEOF
+
+      # ── Build ────────────────────────────────────────────────────────────────
+      # UNSIGNED build (CODE_SIGN_IDENTITY="-").
+      # TODO: When an Apple Developer account is available, replace with:
+      #   CODE_SIGN_IDENTITY: "Apple Distribution: <Name> (<TEAM_ID>)"
+      #   DEVELOPMENT_TEAM: <TEAM_ID>
+      #   OTHER_CODE_SIGN_FLAGS: "--keychain ci.keychain"
+      # and add steps to import the certificate + set up notarization.
+      - name: Build Xcode archive
+        run: |
+          xcodebuild \
+            -project MeetingJets.xcodeproj \
+            -scheme MeetingJets \
+            -configuration Release \
+            -archivePath build/MeetingJets.xcarchive \
+            -destination "generic/platform=macOS" \
+            ARCHS="x86_64 arm64" \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            archive
+
+      - name: Extract .app from archive
+        run: |
+          APP_PATH=$(find build/MeetingJets.xcarchive/Products -name "*.app" -maxdepth 3 | head -1)
+          echo "Found app at: $APP_PATH"
+          mkdir -p build/export
+          cp -R "$APP_PATH" build/export/MeetingJets.app
+
+      - name: Read version from archive Info.plist
+        id: version
+        run: |
+          PLIST="build/export/MeetingJets.app/Contents/Info.plist"
+          if [ -f "$PLIST" ]; then
+            VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$PLIST" 2>/dev/null || echo "")
+          fi
+          # Fall back to MARKETING_VERSION in the pbxproj
+          if [ -z "$VERSION" ]; then
+            VERSION=$(grep -m1 "MARKETING_VERSION" MeetingJets.xcodeproj/project.pbxproj \
+              | tr -d '[:space:]' | cut -d'=' -f2 | tr -d ';' || echo "1.0.0")
+          fi
+          echo "version=${VERSION:-1.0.0}" >> "$GITHUB_OUTPUT"
+          echo "Releasing version: ${VERSION:-1.0.0}"
+
+      # ── DMG ─────────────────────────────────────────────────────────────────
+      - name: Install create-dmg
+        run: brew install create-dmg || true
+
+      - name: Create DMG
+        id: dmg
+        run: |
+          DMG_NAME="MeetingJets-${{ steps.version.outputs.version }}-macOS.dmg"
+          echo "dmg_name=$DMG_NAME" >> "$GITHUB_OUTPUT"
+
+          create-dmg \
+            --volname "MeetingJets ${{ steps.version.outputs.version }}" \
+            --window-pos 200 120 \
+            --window-size 660 400 \
+            --icon-size 80 \
+            --icon "MeetingJets.app" 180 200 \
+            --app-drop-link 480 200 \
+            --hide-extension "MeetingJets.app" \
+            --no-internet-enable \
+            "build/$DMG_NAME" \
+            "build/export/" \
+          || {
+            # Fallback: plain hdiutil DMG if create-dmg fails
+            echo "create-dmg failed, falling back to hdiutil"
+            mkdir -p build/dmg-staging
+            cp -R "build/export/MeetingJets.app" build/dmg-staging/
+            ln -s /Applications build/dmg-staging/Applications
+            hdiutil create \
+              -volname "MeetingJets" \
+              -srcfolder build/dmg-staging \
+              -ov -format UDZO \
+              "build/$DMG_NAME"
+          }
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeetingJets-macOS-dmg
+          path: build/MeetingJets-*.dmg
+          retention-days: 90
+
+      - name: Attach DMG to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/MeetingJets-*.dmg
+          draft: false
+          generate_release_notes: false  # notes generated in create-release job
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Job 2: Windows MSI + NSIS installer
+  # ────────────────────────────────────────────────────────────────────────────
+  build-windows:
+    name: Build Windows Installer
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          # No cache key — project has no package-lock.json yet.
+          # Add `cache: npm` and `cache-dependency-path: meetingjets-windows/package-lock.json`
+          # after running `npm install` locally and committing the lock file.
+
+      - name: Setup Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: meetingjets-windows/src-tauri -> target
+
+      # config.rs holds compile-time Google credentials.
+      # We overwrite the placeholder file with real secrets here.
+      - name: Write config.rs from secrets
+        shell: bash
+        run: |
+          cat > meetingjets-windows/src-tauri/src/config.rs << 'RSEOF'
+          use std::collections::HashMap;
+
+          pub const CLIENT_ID: &str = "${{ secrets.GOOGLE_CLIENT_ID }}";
+          pub const CLIENT_SECRET: &str = "${{ secrets.GOOGLE_CLIENT_SECRET }}";
+
+          pub const SCOPES: &str =
+              "https://www.googleapis.com/auth/calendar.readonly \
+               https://www.googleapis.com/auth/userinfo.email";
+
+          pub fn redirect_uri(port: u16) -> String {
+              format!("http://127.0.0.1:{}/oauth2callback", port)
+          }
+
+          pub fn parse_env(contents: &str) -> HashMap<String, String> {
+              let mut map = HashMap::new();
+              for line in contents.lines() {
+                  let trimmed = line.trim();
+                  if trimmed.is_empty() || trimmed.starts_with('#') { continue; }
+                  if let Some((key, value)) = trimmed.split_once('=') {
+                      map.insert(key.trim().to_string(), value.trim().to_string());
+                  }
+              }
+              map
+          }
+          RSEOF
+
+      - name: Install frontend dependencies
+        working-directory: meetingjets-windows
+        run: npm install
+
+      # tauri-action builds, bundles, and (on tag) uploads to the release.
+      # It calls `npm run build` then `cargo tauri build` internally.
+      - name: Build Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: meetingjets-windows
+          tauriScript: npx tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: MeetingJets ${{ github.ref_name }}
+          releaseDraft: false
+          includeUpdaterJson: false
+          # tauri-action handles release upload automatically on tags.
+          # On non-tag pushes it only builds and stores artifacts below.
+
+      - name: Upload MSI artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeetingJets-Windows-msi
+          path: meetingjets-windows/src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Upload NSIS artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeetingJets-Windows-exe
+          path: meetingjets-windows/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: warn
+          retention-days: 90
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # Job 3: Finalize release (runs only on tags, after both builds pass)
+  # ────────────────────────────────────────────────────────────────────────────
+  create-release:
+    name: Finalize Release
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts/
+
+      - name: List downloaded files
+        run: find artifacts/ -type f | sort
+
+      - name: Create / update GitHub Release with all installers
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: false
+          generate_release_notes: true
+          files: |
+            artifacts/MeetingJets-macOS-dmg/*.dmg
+            artifacts/MeetingJets-Windows-msi/*.msi
+            artifacts/MeetingJets-Windows-exe/*.exe
+          body: |
+            ## MeetingJets ${{ github.ref_name }}
+
+            ### Downloads
+
+            | Platform | File | Notes |
+            |---|---|---|
+            | **macOS** | `.dmg` | Open → drag MeetingJets to Applications |
+            | **Windows** | `.msi` | Silent MSI installer |
+            | **Windows** | `-setup.exe` | NSIS guided installer |
+
+            > ⚠️ **macOS Gatekeeper:** Right-click → Open the first time (unsigned build).
+            > When code signing is set up, this warning goes away.
+
+            ---
+            *Your meetings, now with wings ✈️*

@@ -1,6 +1,8 @@
 # MeetingJets ✈️
 
-A macOS menu-bar app that turns your Google Calendar meetings into animated jets. When it's time to join a call, your jet takes off across the screen — with particle trails, formation flights for back-to-back meetings, and fully customisable visual themes.
+![Build](https://github.com/mdusaama0/meetingJets/actions/workflows/build.yml/badge.svg)
+
+A macOS menu-bar app (and Windows Tauri app) that turns your Google Calendar meetings into animated jets. When it's time to join a call, your jet takes off across the screen — with particle trails, formation flights for back-to-back meetings, and fully customisable visual themes.
 
 ---
 

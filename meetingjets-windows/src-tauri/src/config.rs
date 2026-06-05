@@ -1,7 +1,9 @@
 use std::collections::HashMap;
 
-pub const CLIENT_ID: &str = "346197686410-1kdbiaejj4i04p9qbrpb2jkekvt0fpcp.apps.googleusercontent.com";
-pub const CLIENT_SECRET: &str = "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";
+// Filled in by CI (GitHub Actions writes real values from secrets).
+// Locally: copy config.rs.example to config.rs and add your credentials.
+pub const CLIENT_ID: &str = "";
+pub const CLIENT_SECRET: &str = "";
 
 pub const SCOPES: &str =
     "https://www.googleapis.com/auth/calendar.readonly \

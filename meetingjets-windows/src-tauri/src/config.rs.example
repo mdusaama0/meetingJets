@@ -1,0 +1,29 @@
+use std::collections::HashMap;
+
+// Copy this file to config.rs and fill in your credentials.
+// Get them from Google Cloud Console → APIs & Services → Credentials
+// Create an OAuth 2.0 "Desktop app" client.
+pub const CLIENT_ID: &str = "YOUR_CLIENT_ID.apps.googleusercontent.com";
+pub const CLIENT_SECRET: &str = "YOUR_CLIENT_SECRET";
+
+pub const SCOPES: &str =
+    "https://www.googleapis.com/auth/calendar.readonly \
+     https://www.googleapis.com/auth/userinfo.email";
+
+pub fn redirect_uri(port: u16) -> String {
+    format!("http://127.0.0.1:{}/oauth2callback", port)
+}
+
+pub fn parse_env(contents: &str) -> HashMap<String, String> {
+    let mut map = HashMap::new();
+    for line in contents.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        if let Some((key, value)) = trimmed.split_once('=') {
+            map.insert(key.trim().to_string(), value.trim().to_string());
+        }
+    }
+    map
+}
