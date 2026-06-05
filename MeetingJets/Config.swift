@@ -9,14 +9,9 @@ enum GoogleConfig {
     static func redirectURI(port: UInt16) -> String { "http://localhost:\(port)/" }
 
     private static let env: [String: String] = {
-        // #file resolves to this source file at compile time; walk up to the project root.
-        let root = URL(fileURLWithPath: #file)
-            .deletingLastPathComponent()   // Config.swift → MeetingJets/
-            .deletingLastPathComponent()   // MeetingJets/  → project root
-        let envURL = root.appendingPathComponent(".env")
-
-        guard let contents = try? String(contentsOf: envURL, encoding: .utf8) else {
-            assertionFailure("Missing .env — copy .env.example to .env and fill in your credentials.")
+        guard let url = Bundle.main.url(forResource: ".env", withExtension: nil),
+              let contents = try? String(contentsOf: url, encoding: .utf8) else {
+            assertionFailure("Missing .env in app bundle — add MeetingJets/.env and ensure it is listed under Copy Bundle Resources in Xcode.")
             return [:]
         }
 

@@ -44,6 +44,7 @@
 		C0311111111111111111AABB /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0301111111111111111AABB /* LaunchAtLoginManager.swift */; };
 		C0351111111111111111AABB /* FlightGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0341111111111111111AABB /* FlightGroup.swift */; };
 		C0331111111111111111CCDD /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0321111111111111111CCDD /* AboutView.swift */; };
+		D0AEBF1234567890ABCD5678 /* .env in Resources */ = {isa = PBXBuildFile; fileRef = D0AEBF1234567890ABCD1234 /* .env */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -85,6 +86,7 @@
 		C0301111111111111111AABB /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 		C0341111111111111111AABB /* FlightGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightGroup.swift; sourceTree = "<group>"; };
 		C0321111111111111111CCDD /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		D0AEBF1234567890ABCD1234 /* .env */ = {isa = PBXFileReference; lastKnownFileType = text; path = .env; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,6 +105,7 @@
 			children = (
 				2AC54F95270A48C28C7D70BC /* MeetingJetsApp.swift */,
 				C0011111111111111111AABB /* Config.swift */,
+				D0AEBF1234567890ABCD1234 /* .env */,
 				DD44EE55FF6611AABB22CC33 /* Assets.xcassets */,
 				96281A5A096341BDAAA3F35E /* Models */,
 				75F2BA8BBFBB4F91A51DD98F /* Services */,
@@ -258,6 +261,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				CC33DD44EE55FF6611AABB22 /* Assets.xcassets in Resources */,
+				D0AEBF1234567890ABCD5678 /* .env in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,6 +7,7 @@ struct SettingsTabView: View {
     @ObservedObject private var calService    = GoogleCalendarService.shared
     @ObservedObject private var loginManager  = LaunchAtLoginManager.shared
     @State private var showSignOutAlert = false
+    @State private var showExitDemoAlert = false
     @State private var showAbout = false
     var onBack: () -> Void
 
@@ -122,6 +123,12 @@ struct SettingsTabView: View {
         } message: {
             Text("Your jets will be grounded.")
         }
+        .alert("Exit demo mode?", isPresented: $showExitDemoAlert) {
+            Button("Exit Demo", role: .destructive) { settings.useDemoData = false }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Demo jets will be cleared. Sign in to load your real meetings.")
+        }
     }
 
     // MARK: - Sub-sections
@@ -152,6 +159,12 @@ struct SettingsTabView: View {
                         .font(isSticker ? .custom("Marker Felt Wide", size: 11) : themeManager.font(named: theme.fontMono, size: 10))
                         .foregroundColor(theme.textMuted)
                     Spacer()
+                    if settings.useDemoData {
+                        Button("Exit Demo") { showExitDemoAlert = true }
+                            .font(isSticker ? .custom("Marker Felt Wide", size: 10) : .system(size: 9, design: .monospaced))
+                            .foregroundColor(.red)
+                            .buttonStyle(.plain)
+                    }
                 }
             }
         }
