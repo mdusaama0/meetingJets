@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mdusaama0/meetingJets/blob/main/SECURITY.md
+    about: Report security issues privately — do not open a public bug report
+  - name: Setup & contributing
+    url: https://github.com/mdusaama0/meetingJets/blob/main/CONTRIBUTING.md
+    about: How to build from source and open a pull request
+  - name: Questions & discussions
+    url: https://github.com/mdusaama0/meetingJets/discussions
+    about: Ask questions or share ideas (enable Discussions in repo settings if not visible)

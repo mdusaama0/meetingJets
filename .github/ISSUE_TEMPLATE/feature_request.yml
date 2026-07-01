@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest an idea for MeetingJets
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you're trying to solve. Feature requests for new themes, jet shapes, and calendar integrations are welcome.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What frustration or gap does this address?
+      placeholder: "I often have overlapping meetings and want …"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or other approaches you've thought about?
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - UI / themes
+        - Calendar sync
+        - Launch animations
+        - Dock / windows
+        - Settings
+        - Auth / sign-in
+        - Windows port
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a PR for this (optional)
+          required: false

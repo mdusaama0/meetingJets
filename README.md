@@ -1,6 +1,8 @@
 # MeetingJets ✈️
 
-![Build](https://github.com/mdusaama0/meetingJets/actions/workflows/build.yml/badge.svg)
+![CI](https://github.com/mdusaama0/meetingJets/actions/workflows/ci.yml/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Contributing](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 A native macOS menu-bar app that turns your Google Calendar meetings into animated jets. When it's time to join a call, your jet takes off across the screen — with particle trails, formation flights for overlapping meetings, and customisable visual themes.
 
@@ -192,14 +194,26 @@ Do not include credentials, `.env` files, or personal calendar data in PRs.
 
 ## CI / Releases
 
-GitHub Actions builds an unsigned macOS DMG on pushes to `main` and version tags (`v*`). Maintainers must configure these **repository secrets**:
+| Workflow | Trigger | Purpose |
+|---|---|---|
+| [CI](.github/workflows/ci.yml) | PRs and pushes to `main` | Compile check (placeholder OAuth on fork PRs) |
+| [Release](.github/workflows/release.yml) | Tags `v*` | Build DMG and publish GitHub Release |
+
+Maintainers: configure repository secrets and branch protection using **[.github/MAINTAINER.md](.github/MAINTAINER.md)**.
+
+Release builds require these **repository secrets**:
 
 | Secret | Purpose |
 |---|---|
-| `GOOGLE_CLIENT_ID` | Embedded in CI-built app bundle |
-| `GOOGLE_CLIENT_SECRET` | Embedded in CI-built app bundle |
+| `GOOGLE_CLIENT_ID` | Embedded in release app bundle |
+| `GOOGLE_CLIENT_SECRET` | Embedded in release app bundle |
 
 See [SETUP_CI.md](SETUP_CI.md) for details. Use a dedicated OAuth client for CI releases, not your personal dev credentials.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
 
 ---
 

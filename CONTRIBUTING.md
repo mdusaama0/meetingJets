@@ -198,13 +198,10 @@ Include:
 
 ### Review expectations
 
-- CI runs `xcodebuild` on `macos-14` for PRs to `main`. Your branch should compile.
-- Maintainers may request changes or squash-merge.
+- CI runs **Build macOS** on PRs to `main` (compile check; fork PRs use placeholder OAuth credentials).
+- Releases are cut by pushing tags (`v*`) — see [SETUP_CI.md](SETUP_CI.md).
+- Maintainers: see [.github/MAINTAINER.md](.github/MAINTAINER.md) for branch protection and labels.
 - Keep PRs reasonably sized — large features can be split (e.g. theme + unrelated refactor).
-
-### After merge
-
-Maintainers cut release DMGs on version tags (`v*`). See [SETUP_CI.md](SETUP_CI.md) for CI/release configuration.
 
 ---
 
@@ -218,11 +215,17 @@ Maintainers cut release DMGs on version tags (`v*`). See [SETUP_CI.md](SETUP_CI.
 
 ## Questions
 
-- **Bug reports:** Open a [GitHub Issue](https://github.com/mdusaama0/meetingJets/issues) with macOS version, Xcode version, steps to reproduce, and expected vs actual behaviour.
-- **Feature ideas:** Open an issue for discussion before large implementations.
-- **Architecture:** [CLAUDE.md](CLAUDE.md) documents services, data flow, and extension points.
+- **Bug reports:** [Open a bug report](https://github.com/mdusaama0/meetingJets/issues/new?template=bug_report.yml)
+- **Feature ideas:** [Open a feature request](https://github.com/mdusaama0/meetingJets/issues/new?template=feature_request.yml)
+- **Questions:** [GitHub Discussions](https://github.com/mdusaama0/meetingJets/discussions)
+- **Architecture:** [CLAUDE.md](CLAUDE.md)
+- **Maintainers:** [.github/MAINTAINER.md](.github/MAINTAINER.md)
 
 ---
+
+## Code of Conduct
+
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). By participating, you agree to uphold it.
 
 ## License
 
