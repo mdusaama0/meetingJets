@@ -1,0 +1,17 @@
+# Secrets — never commit
+.env
+MeetingJets/.env
+client_secret_*.json
+*.p12
+*.mobileprovision
+
+# Xcode
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
+
+# CI build output
+build/
