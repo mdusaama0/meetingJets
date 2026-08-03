@@ -1,7 +1,7 @@
 {
   "productName": "MeetingJets",
   "version": "1.0.0",
-  "identifier": "com.meetingjets.app",
+  "identifier": "com.stacktreelabs.meetingjets",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420",

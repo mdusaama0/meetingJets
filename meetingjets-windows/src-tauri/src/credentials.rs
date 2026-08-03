@@ -1,7 +1,7 @@
 use anyhow::Result;
 use keyring::Entry;
 
-const SERVICE: &str = "com.meetingjets.app";
+const SERVICE: &str = "com.stacktreelabs.meetingjets";
 
 pub fn save_credential(key: &str, value: &str) -> Result<()> {
     let entry = Entry::new(SERVICE, key)?;

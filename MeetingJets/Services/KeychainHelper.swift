@@ -2,7 +2,7 @@ import Foundation
 import Security
 
 struct KeychainHelper {
-    static let service = "com.meetingjets.app"
+    static let service = "com.stacktreelabs.meetingjets"
 
     @discardableResult
     static func save(key: String, data: Data) -> Bool {

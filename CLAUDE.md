@@ -4,7 +4,7 @@
 
 MeetingJets is a macOS menu-bar app that visualises Google Calendar meetings as animated jets. Each meeting becomes a parked jet on a runway dock; when it's time to join, the jet takes flight across the screen. Built entirely in native Swift/SwiftUI with no external dependencies.
 
-**Bundle ID:** `com.meetingjets.app`  
+**Bundle ID:** `com.stacktreelabs.meetingjets`  
 **Minimum macOS:** 13.0  
 **Language:** Swift 5.0  
 **UI:** SwiftUI + AppKit (NSPanel, NSStatusBar)
@@ -47,7 +47,7 @@ To set up a new dev environment:
 2. Fill in credentials from Google Cloud Console (OAuth 2.0 → Desktop app)
 3. Build — the app will `assertionFailure` at launch if `.env` is missing
 
-Refresh tokens are stored in Keychain under service `com.meetingjets.app`, key `refreshToken`. Access tokens are kept in memory only.
+Refresh tokens are stored in Keychain under service `com.stacktreelabs.meetingjets`, key `refreshToken`. Access tokens are kept in memory only.
 
 ---
 
