@@ -12,7 +12,7 @@ Email the maintainers privately or use [GitHub Security Advisories](https://docs
 
 | Data | Where | Notes |
 |---|---|---|
-| Google OAuth refresh token | macOS Keychain (`com.meetingjets.app`) | Encrypted by the OS; device-only accessibility |
+| Google OAuth refresh token | macOS Keychain (`com.stacktreelabs.meetingjets`) | Encrypted by the OS; device-only accessibility |
 | Google access token | In-memory only | Cleared on sign-out |
 | Signed-in email | `UserDefaults` | Display only |
 | Calendar events | In-memory cache | Refreshed from Google Calendar API |

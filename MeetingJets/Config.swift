@@ -5,8 +5,11 @@ enum GoogleConfig {
     static let clientSecret = env["GOOGLE_CLIENT_SECRET"] ?? ""
 
     // Registered in Google Cloud Console as an "installed app" OAuth client.
-    // Any localhost port is allowed for installed apps — no GCP change needed.
-    static func redirectURI(port: UInt16) -> String { "http://localhost:\(port)/" }
+    // Any loopback port is allowed for installed apps — no GCP change needed.
+    // Uses the literal 127.0.0.1 address (not "localhost") to match the
+    // LocalCallbackServer's bind address exactly — "localhost" can resolve to
+    // ::1 first on some networks, which nothing is listening on.
+    static func redirectURI(port: UInt16) -> String { "http://127.0.0.1:\(port)/" }
 
     private static let env: [String: String] = {
         guard let url = Bundle.main.url(forResource: ".env", withExtension: nil),

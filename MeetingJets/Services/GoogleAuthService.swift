@@ -315,7 +315,7 @@ class LocalCallbackServer {
             return
         }
         params.requiredLocalEndpoint = NWEndpoint.hostPort(host: "127.0.0.1", port: nwPort)
-        guard let listener = try? NWListener(using: params, on: nwPort) else {
+        guard let listener = try? NWListener(using: params) else {
             continuation?.resume(throwing: AuthError.noPortAvailable)
             return
         }
